@@ -17,6 +17,9 @@ fi
 
 echo "Avvio pulizia nella directory: $TARGET_DIR"
 
+# Rimozione della cartella .Thrash-1000 e di tutto il suo contenuto
+find "$TARGET_DIR" -type d -name ".Thrash-1000" -exec rm -rf {} +
+
 # Esecuzione con operatori logici standard
 find "$TARGET_DIR" -type f \( \
   -iname "*.old" -o -iname "*.backup" -o -iname "*.log" -o -iname "*.txt" -o -iname "*.pdf" \
@@ -33,7 +36,6 @@ find "$TARGET_DIR" -type f \( \
   -o -iname "*.jar" -o -iname "*.wsv" -o -iname "*.csv" -o -iname "*.sql" -o -iname "*.script" \
   -o -iname "*.asp" -o -iname "*.aspx" -o -iname "*.cer" -o -iname "*.nfo" -o -iname "*.sfv" \
   -o -iname "*.url" \
-\)
+\) -delete
 
 echo "Pulizia completata!"
-
